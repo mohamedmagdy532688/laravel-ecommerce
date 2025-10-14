@@ -70,6 +70,7 @@
                                 </li>
                                 <li><a href="{{ route('categories.index') }}">الاقسام</a></li>
                                 <li><a href="{{ route('products.index') }}">المنتجات</a></li>
+                                <li><a href="{{ route('products.table') }}">  جدول المنتجات</a></li>
                                 <li><a href="{{ route('products.create') }}">اضافه منتج</a></li>
                                 <li><a href="{{ route('reviews') }}"> اراء العملاء</a></li>
 

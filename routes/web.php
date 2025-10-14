@@ -40,7 +40,13 @@ Route::prefix('products')->name('products.')->group(function () {
     Route::put('/{id}', [ProductController::class, 'update'])->name('update');
     Route::delete('/{id}', [ProductController::class, 'destroy'])->name('destroy');
     Route::get('/table', [ProductController::class, 'ProductTable'])->name('table');
+    Route::get('/single-product/{productid}', [ProductController::class, 'showProduct'])->name('singleproduct');
+
 });
+
+    Route::get('products/AddImages/{productid}', [ProductController::class, 'AddProductImages'])->name('AddImages');
+    Route::delete('products/photos/{id}', [ProductController::class, 'destroyproductphoto'])->name('destroyproductphoto');
+    Route::post('/products/{productid}/photos', [ProductController::class, 'storeProductPhoto'])->name('products.storephoto');
 
 /*
 |--------------------------------------------------------------------------
@@ -81,3 +87,5 @@ Route::prefix('cart')->middleware('auth')->name('cart.')->group(function () {
         return redirect()->route('cart.index');
     })->name('add');
 });
+
+

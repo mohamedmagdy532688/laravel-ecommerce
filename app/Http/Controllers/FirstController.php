@@ -21,7 +21,7 @@ class FirstController extends Controller
     {
 
         $reviews = Review::all();
-        return view('reviews', ['reviews' => $reviews]);
+        return view('products.reviews',  compact('reviews'));
     }
 
     public function storereview(Request $request)
@@ -44,7 +44,7 @@ class FirstController extends Controller
         $newreview->save();
 
 
-    return redirect('reviews')->with('success', 'Review added successfully');
+    return redirect('products.reviews')->with('success', 'Review added successfully');
     }
 
     public function GetCategoryProducts($catid = null)

@@ -30,15 +30,24 @@
                 <td>{{ $item->price }} $</td>
                 <td>{{ $item->quantity }}</td>
                 <td>
-                    <img src="{{ $item->imagepath }}" width="100" height="100" />
+                    <img src="{{ asset($item->imagepath) }}" width="100" height="100" />
                 </td>
                 <td>
                     <a href="{{ route('products.edit', $item->id) }}" class="btn btn-success btn-sm">
                         <i class="fas fa-pen"></i> تعديل
                     </a>
-                    <a href="{{ route('products.destroy', $item->id) }}" class="btn btn-danger btn-sm">
-                        <i class="fas fa-trash"></i> حذف
+                    <a href="{{ route('AddImages', $item->id) }}" class="class="btn btn-dark">
+                        <i class="fas fa-images"></i> اضافه صورالمنتج
                     </a>
+
+                    <form action="{{ route('products.destroy', $item->id) }}" method="POST" style="display:inline-block;">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger btn-sm"
+                            onclick="return confirm('هل أنت متأكد أنك تريد حذف هذا المنتج؟')">
+                            <i class="fas fa-trash"></i> حذف
+                        </button>
+                    </form>
                 </td>
             </tr>
             @endforeach

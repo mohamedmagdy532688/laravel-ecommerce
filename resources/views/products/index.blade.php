@@ -11,13 +11,12 @@
             </div>
         </div>
 
-        <!-- هنا يجب أن تبدأ حلقة المنتجات داخل row واحدة -->
         <div class="row">
             @foreach ($products as $item)
             <div class="col-lg-4 col-md-6 text-center">
                 <div class="single-product-item">
                     <div class="product-image">
-                        <a href="single-product.html">
+                        <a href="{{ route('products.singleproduct', $item->id) }}">
                             <img style="max-height:250px !important; min-height: 250px !important;"
                                 src="{{ asset($item->imagepath) }}" alt="{{ $item->name }}">
                         </a>

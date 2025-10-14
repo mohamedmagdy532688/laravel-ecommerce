@@ -22,7 +22,7 @@
                         <div id="form_status"></div>
 
                         <div class="contact-form">
-                            <form method="POST" action="/storereview" style="text-align: right" dir="rtl">
+                            <form method="POST" action="{{ route('storereview') }}" style="text-align: right" dir="rtl">
                                 @csrf
 
                                 {{-- الاسم --}}
@@ -35,7 +35,7 @@
 
                                     <input type="text" required placeholder="رقم الهاتف" name="phone" id="phone" value="{{ old('phone') }}">
                                     <span class="text-danger">
-                                        @error('phone') {{ $phone }} @enderror
+                                        @error('phone') {{ $message }} @enderror
                                     </span>
                                 </p>
 
@@ -46,11 +46,11 @@
                                     <p>
                                         <input type="email" required class="ml-3" placeholder="البريد الالكتروني" name="email" id="email" value="{{ old('email') }}">
                                         <span class="text-danger">
-                                            @error('email') {{ $email }} @enderror
+                                            @error('email') {{ $message }} @enderror
                                         </span>
                                         <input type="text" required placeholder="الموضوع" name="subject" id="subject" value="{{ old('subject') }}">
                                         <span class="text-danger">
-                                            @error('subject') {{ $subject }} @enderror
+                                            @error('subject') {{ $message }} @enderror
                                         </span>
 
                                     </p>
@@ -61,7 +61,7 @@
 
                                     {{-- الوصف --}}
                                     <p>
-                                        <textarea name="message" required id="message" cols="30" rows="10" placeholder="الوصف">{{ old('description') }}</textarea>
+                                        <textarea name="message" required id="message" cols="30" rows="10" placeholder="الوصف">{{ old('message') }}</textarea>
                                         <span class="text-danger">
                                             @error('message') {{ $message }} @enderror
                                         </span>
@@ -94,7 +94,7 @@
                     @foreach ($reviews as $item)
                     <div class="single-testimonial-slider">
                         <div class="client-avater">
-                            <img src="assets/img/avaters/avatar2.png" alt="">
+                            <img src={{ asset("assets/img/avaters/avatar2.png") }} alt="">
                         </div>
                         <div class="client-meta">
                             <h3>{{ $item -> name }} <span>{{ $item -> subject }}</span></h3>
@@ -117,5 +117,6 @@
 
 
 
-
 @endsection
+
+

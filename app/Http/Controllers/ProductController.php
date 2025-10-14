@@ -6,6 +6,7 @@ use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Category;
+use App\Models\ProductPhoto;
 
 class ProductController extends Controller
 {
@@ -14,18 +15,18 @@ class ProductController extends Controller
      */
     public function index()
     {
-        $products = Product::paginate(10); // أو all() لو مش عايز pagination
+        $products = Product::paginate(10);
         return view('products.index', compact('products'));
     }
 
     /**
      * صفحة إضافة منتج جديد
      */
-public function create()
-{
-    $allcategories = Category::all();
-    return view('products.create', compact('allcategories'));
-}
+    public function create()
+    {
+        $allcategories = Category::all();
+        return view('products.create', compact('allcategories'));
+    }
 
     /**
      * تخزين منتج جديد
@@ -48,6 +49,7 @@ public function create()
         $product->description = $request->description;
         $product->category_id = $request->category_id;
 
+        // رفع الصورة
         if ($request->hasFile('photo')) {
             $filename = Str::uuid()->toString() . "-" . $request->photo->getClientOriginalName();
             $request->photo->move(public_path('uploads'), $filename);
@@ -56,7 +58,7 @@ public function create()
 
         $product->save();
 
-        return redirect()->route('products.index')->with('success', 'Product created successfully');
+        return redirect()->route('products.index')->with('success', 'تم إضافة المنتج بنجاح ✅');
     }
 
     /**
@@ -77,10 +79,10 @@ public function create()
         $request->validate([
             'name'        => 'required|max:50|unique:products,name,' . $id,
             'price'       => 'required|numeric|min:1',
-            'quantity'    => 'required|integer',
+            'quantity'    => 'required|integer|min:1',
             'description' => 'required',
             'category_id' => 'required|exists:categories,id',
-            'photo'       => 'nullable|image|mimes:jpg,jpeg,png,gif|max:2048',
+            'photo'       => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
         $product = Product::findOrFail($id);
@@ -90,6 +92,7 @@ public function create()
         $product->description = $request->description;
         $product->category_id = $request->category_id;
 
+        // لو فيه صورة جديدة اترفعت
         if ($request->hasFile('photo')) {
             $filename = Str::uuid()->toString() . "-" . $request->photo->getClientOriginalName();
             $request->photo->move(public_path('uploads'), $filename);
@@ -98,7 +101,7 @@ public function create()
 
         $product->save();
 
-        return redirect()->route('products.index')->with('success', 'Product updated successfully');
+        return redirect()->route('products.index')->with('success', 'تم تحديث المنتج بنجاح ✅');
     }
 
     /**
@@ -109,12 +112,11 @@ public function create()
         $product = Product::find($id);
 
         if (!$product) {
-            return redirect()->route('products.index')->with('error', 'Product not found');
+            return redirect()->route('products.index')->with('error', 'المنتج غير موجود ❌');
         }
 
         $product->delete();
-
-        return redirect()->route('products.index')->with('success', 'Product deleted successfully');
+        return redirect()->route('products.index')->with('success', 'تم حذف المنتج بنجاح 🗑️');
     }
 
     /**
@@ -131,11 +133,63 @@ public function create()
     }
 
     /**
-     * جدول المنتجات (اختياري)
+     * جدول المنتجات
      */
     public function ProductTable()
     {
         $products = Product::all();
         return view('products.ProductTable', compact('products'));
     }
+
+    public function AddProductImages($productid)
+    {
+        $product = Product::find($productid);
+        $ProductPhoto = ProductPhoto::where('product_id', $productid)->get();
+
+        return view('products.AddProductImages', ['product' => $product, 'ProductPhoto' => $ProductPhoto]);
+    }
+
+    public function destroyproductphoto($id)
+    {
+        $ProductPhoto = ProductPhoto::find($id);
+        if (!$ProductPhoto) {
+            return redirect()->back()->with('error', 'المنتج غير موجود ❌');
+        }
+        $productId = $ProductPhoto->product_id;
+        $ProductPhoto->delete();
+        return redirect()->route('AddImages', ['productid' => $productId])->with('success', 'تم حذف المنتج بنجاح 🗑️');
+    }
+
+    public function storeProductPhoto(Request $request, $productid)
+{
+    // التحقق من الصورة
+    $request->validate([
+        'photo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+    ]);
+
+    // رفع الصورة
+    $path = $request->file('photo')->store('uploads/products', 'public');
+
+    // حفظ في الداتابيس
+    ProductPhoto::create([
+        'product_id' => $productid,
+        'imagepath' => 'storage/' . $path,
+    ]);
+
+    return redirect()->route('AddImages', ['productid' => $productid])
+        ->with('success', '✅ تم رفع الصورة بنجاح');
+}
+
+
+    public function showProduct($productid)
+    {
+        $product = Product::with('category', 'ProductPhoto')->find($productid);
+        $relatedproducts = Product::where("category_id", $product->category_id)->where("id", "!=", $productid)
+        ->inRandomOrder()->
+        limit(3)->
+        get();
+
+        return view('products.showProduct', compact('product', 'relatedproducts'));
+    }
+
 }

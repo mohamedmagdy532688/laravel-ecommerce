@@ -24,7 +24,7 @@
                 <div class="col-lg-4 col-md-6 text-center _{{ $item->category_id }}">
                     <div class="single-product-item">
                         <div class="product-image">
-                            <a href="single-product.html">
+                            <a href="{{ route('products.singleproduct', $item->id) }}">
                                 <img style="max-height: 250px;min-height: 250px" src="{{ asset($item->imagepath) }}" alt="">
                             </a>
                         </div>

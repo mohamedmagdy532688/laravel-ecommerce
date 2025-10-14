@@ -14,20 +14,6 @@
             </div>
         </div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
         <div class="contact-from-section mt-150 mb-150">
             <div class="container">
                 <div class="row">

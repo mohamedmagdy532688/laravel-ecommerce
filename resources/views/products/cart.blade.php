@@ -34,7 +34,8 @@
                                 <td class="product-image">
                                     <img src="{{ asset( $item->product->imagepath) }}" alt="{{ $item->product->name }}">
                                 </td>
-                                <td class="product-name">{{ $item->product->name }}</td>
+                                <td class="product-name">
+                                <a href="{{ route('products.singleproduct', $item->product->id) }}">{{ $item->product->name }}</td>
                                 <td class="product-price">${{ number_format($item->product->price, 2) }}</td>
                                 <td class="product-quantity">{{ $item->quantity }}</td>
                                 <td class="product-total">${{ number_format($item->product->price * $item->quantity, 2) }}</td>

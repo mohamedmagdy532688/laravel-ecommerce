@@ -33,13 +33,38 @@
             </div>
 
             <div class="form-group mb-3">
-                <label for="description">الوصف</label>
-                <textarea name="description" class="form-control" rows="3" placeholder="ادخل وصف المنتج"></textarea>
+                <label for="quantity">الكمية</label>
+                <input type="number" name="quantity" class="form-control" placeholder="ادخل الكمية" required>
             </div>
 
             <div class="form-group mb-3">
+                <label for="description">الوصف</label>
+                <textarea name="description" class="form-control" rows="3" placeholder="ادخل وصف المنتج"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="category_id">اختر القسم</label>
+                <select class="form-control" required name="category_id" id="category_id">
+                    <option value="" disabled selected>-- اختر القسم --</option>
+                    @foreach ($allcategories as $item)
+                    <option value="{{ $item->id }}"
+                        {{ old('category_id') == $item->id ? 'selected' : '' }}>
+                        {{ $item->name }}
+                    </option>
+                    @endforeach
+                </select>
+
+                <span class="text-danger">
+                    @error('category_id')
+                    {{ $message }}
+                    @enderror
+                </span>
+            </div>
+
+
+
+            <div class="form-group mb-3">
                 <label for="image">صورة المنتج</label>
-                <input type="file" name="image" class="form-control">
+                <input type="file" name="photo" class="form-control">
             </div>
 
             <button type="submit" class="btn btn-primary">اضافة المنتج</button>
